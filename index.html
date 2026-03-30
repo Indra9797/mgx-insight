@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MGX INSIGHT — Psikologi & Pengembangan Diri</title>
+<!-- Menggunakan kombinasi Outfit, Plus Jakarta Sans, dan Cormorant Garamond untuk kesan Ultra-Premium -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+/* ═══════════ RESET + VARS ═══════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --y:#F5C400; --ya:rgba(245,196,0,.14); --yb:rgba(245,196,0,.06);
+  --b:#05050A; --b2:#0A0A10; --b3:#101018; --b4:#181820;
+  --w:#F2F1EC; --g:#62605A; --g2:#3A3835;
+  --ez:cubic-bezier(.76,0,.24,1); --ez2:cubic-bezier(.23,1,.32,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--b);color:var(--w);overflow-x:hidden;cursor:none}
+a,button{text-decoration:none;color:inherit;outline:none;}
+::selection{background:var(--y);color:var(--b)}
+
+/* ═══════════ LOADER ═══════════ */
+#ld{position:fixed;inset:0;background:var(--b);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1.2s var(--ez),visibility 1.2s}
+#ld.out{opacity:0;visibility:hidden}
+.ld-ring{width:90px;height:90px;position:relative;margin-bottom:2.5rem}
+.ld-ring svg{width:90px;height:90px;transform:rotate(-90deg)}
+.ld-ring circle{fill:none;stroke:rgba(245,196,0,.1);stroke-width:1}
+.ld-ring .prog{stroke:var(--y);stroke-width:1;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset .1s linear;stroke-linecap:round}
+.ld-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--y);font-size:1.4rem}
+.ld-wm{font-family:'Outfit',sans-serif;font-weight:800;text-transform:uppercase;font-size:1.4rem;letter-spacing:.22em;opacity:0;transform:translateY(10px);animation:ldFade .6s var(--ez) .4s forwards}
+.ld-wm b{color:var(--y)}
+.ld-n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;text-transform:uppercase;font-size:.55rem;letter-spacing:.2em;color:rgba(245,196,0,.4);margin-top:.6rem}
+
+/* Animasi Fade Default */
+@keyframes ldFade{to{opacity:1;transform:none}}
+
+/* Animasi Fade Khusus Scroll Bawah agar Tetap di Tengah */
+@keyframes hscrFade { to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+
+/* ═══════════ GRAIN ═══════════ */
+#gn{position:fixed;inset:-150%;width:300%;height:300%;opacity:.028;pointer-events:none;z-index:9990;animation:gnA .4s steps(5) infinite;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23f)'/%3E%3C/svg%3E")}
+@keyframes gnA{0%,100%{transform:translate(0,0)}25%{transform:translate(3%,-3%)}50%{transform:translate(-3%,3%)}75%{transform:translate(-2%,-2%)}}
+
+/* ═══════════ CURSOR ═══════════ */
+#cu{position:fixed;width:6px;height:6px;background:var(--y);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+#cu2{position:fixed;width:34px;height:34px;border:1px solid rgba(245,196,0,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .45s var(--ez),height .45s var(--ez),opacity .3s,border-color .3s}
+.hov #cu2{width:70px;height:70px;opacity:.7;border-color:var(--y)}
+.hov #cu{width:10px;height:10px}
+
+/* ═══════════ NAVBAR ═══════════ */
+#nav{position:fixed;top:0;left:0;width:100%;z-index:1000;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 4.5rem;border-bottom:1px solid transparent;transition:background .7s var(--ez2),border-color .7s}
+#nav.on{background:rgba(5,5,10,.93);backdrop-filter:blur(30px) saturate(2);border-color:rgba(245,196,0,.09)}
+.nlogo{display:flex;align-items:center;gap:13px}
+.nmark{
+  width:38px;height:38px;border:1px solid rgba(245,196,0,.3);
+  display:flex;align-items:center;justify-content:center;color:var(--y);font-size:.85rem;
+  position:relative;transition:border-color .3s,background .3s;
+}
+.nmark::before{content:'';position:absolute;inset:5px;border:1px solid rgba(245,196,0,.08);transition:border-color .3s}
+.nmark:hover{border-color:var(--y);background:rgba(245,196,0,.06)}
+.nmark:hover::before{border-color:rgba(245,196,0,.2)}
+.nwm{font-family:'Outfit',sans-serif;font-weight:800;text-transform:uppercase;font-size:1.3rem;letter-spacing:.2em;line-height:1}
+.nwm b{color:var(--y)}
+.nl{display:flex;align-items:center;gap:0;list-style:none}
+.nl a{font-family:'Plus Jakarta Sans',sans-serif;font-size:.63rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,241,236,.35);padding:0 1.2rem;height:80px;display:flex;align-items:center;transition:color .3s;position:relative}
+.nl a::after{content:'';position:absolute;bottom:0;left:1.3rem;right:1.3rem;height:1px;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ez)}
+.nl a:hover,.nl a.act{color:var(--y)}
+.nl a:hover::after,.nl a.act::after{transform:scaleX(1)}
+.nsub{border:1px solid rgba(245,196,0,.3)!important;color:var(--y)!important;padding:8px 22px!important;height:auto!important;font-size:.62rem!important;transition:background .3s,transform .3s!important; margin-left:10px;}
+.nsub::after{display:none!important}
+.nsub:hover{background:var(--y)!important;color:var(--b)!important;border-color:var(--y)!important;transform:translateY(-2px)}
+
+/* ═══════════ HERO ═══════════ */
+.hero{height:100vh;min-height:820px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#hcv{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.horb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:1;transition:transform .1s linear}
+.o1{width:800px;height:800px;background:rgba(245,196,0,.065);top:-20%;left:-20%;animation:oA 10s ease-in-out infinite}
+.o2{width:600px;height:600px;background:rgba(245,120,0,.04);bottom:-15%;right:-15%;animation:oA 13s ease-in-out 2s infinite reverse}
+.o3{width:350px;height:350px;background:rgba(245,196,0,.04);top:40%;right:25%;animation:oA 8s ease-in-out 4s infinite}
+@keyframes oA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(25px,-25px) scale(1.04)}}
+.hvig{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 100% 90% at 50% 50%,transparent 0%,rgba(5,5,10,.65) 100%),linear-gradient(to bottom,rgba(5,5,10,.5) 0%,transparent 20%,transparent 75%,rgba(5,5,10,1) 100%)}
+.hgrid{position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(245,196,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(245,196,0,.035) 1px,transparent 1px);background-size:90px 90px}
+
+/* Side labels */
+.hsl{position:absolute;z-index:4;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.55rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(245,196,0,.25);writing-mode:vertical-rl;opacity:0;animation:ldFade .5s ease 3s forwards}
+.hsl-l{left:3.5rem;bottom:28%}
+.hsl-r{right:3.5rem;top:28%;transform:rotate(180deg)}
+
+.hinn{position:relative;z-index:3;text-align:center;max-width:1200px;padding:0 3rem}
+
+/* Animated badge */
+.hbadge{
+  display:inline-flex;align-items:center;gap:14px;
+  border:1px solid rgba(245,196,0,.18);padding:9px 26px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--y);
+  margin-bottom:3.5rem;position:relative;overflow:hidden;
+  opacity:0;animation:ldFade .6s var(--ez) 2s forwards;
+  border-radius: 30px;
+}
+.hbadge::before{content:'';position:absolute;inset:0;background:var(--ya);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ez)}
+.hbadge:hover::before{transform:scaleX(1)}
+.hbadge-dot{width:6px;height:6px;background:var(--y);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* Floating Hero Accents (Agar tidak kosong) */
+.h-float-wrap { position:absolute; z-index:0; opacity:0; animation:ldFade 1s ease forwards; pointer-events:none; }
+.h-float { background:rgba(255, 255, 255, 0.02); backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); border:1px solid rgba(255, 255, 255, 0.06); padding:16px 28px; border-radius:40px; display:flex; align-items:center; gap:12px; color:var(--w); font-family:'Plus Jakarta Sans',sans-serif; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; box-shadow:0 15px 35px rgba(0,0,0,0.3); animation:floatObj 6s ease-in-out infinite; white-space:nowrap; }
+@keyframes floatObj { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+.f1 { top:-5%; left:-15%; animation-delay:3.2s; }
+.f1 .h-float { animation-delay:0s; }
+.f2 { bottom:15%; right:-20%; animation-delay:3.5s; }
+.f2 .h-float { animation-delay:-2s; }
+.f3 { top:20%; right:-25%; animation-delay:3.8s; }
+.f3 .h-float { animation-delay:-4s; }
+
+/* Split text animation */
+.htitle{font-family:'Outfit',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(3.5rem,9vw,9rem);line-height:1;letter-spacing:.025em;overflow:hidden; margin-bottom:1rem;}
+.ht-row{display:block;overflow:hidden}
+.ht-inner{display:block;transform:translateY(110%);opacity:0}
+.ht-inner.show{animation:slideUp .9s var(--ez) forwards}
+.ht-inner:nth-child(1){animation-delay:2.1s}
+.ht-inner:nth-child(2){animation-delay:2.3s}
+.ht-inner:nth-child(3){animation-delay:2.5s}
+@keyframes slideUp{to{transform:translateY(0);opacity:1}}
+.ht1{color:var(--w)}
+.ht2{color:var(--y);font-family:inherit;font-weight:800;font-style:normal;font-size:1em;letter-spacing:inherit;text-transform:uppercase;}
+.ht3{color:var(--w)}
+
+.hsub{margin:1.5rem auto 0;max-width:750px;font-size:1.05rem;color:rgba(242,241,236,.7);font-weight:400;line-height:1.8;opacity:0;animation:ldFade .7s ease 2.7s forwards; padding: 0 1rem;}
+
+.hbtns{display:flex;gap:1.5rem;justify-content:center;margin-top:3.5rem;flex-wrap:wrap;opacity:0;animation:ldFade .7s ease 3s forwards}
+
+.bpri{display:inline-flex;align-items:center;gap:13px;background:var(--y);color:var(--b);padding:18px 46px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;position:relative;overflow:hidden;transition:all 0.5s cubic-bezier(0.23, 1, 0.32, 1);}
+.bpri::before,.bpri::after{content:'';position:absolute;inset:0}
+.bpri::before{background:var(--b);transform:scaleY(0);transform-origin:bottom;transition:transform .4s var(--ez);z-index:0}
+.bpri::after{background:var(--y);transform:scaleY(0);transform-origin:top;transition:transform .4s var(--ez) .05s;z-index:0}
+.bpri:hover::before{transform:scaleY(1)}
+.bpri:hover{transform:translateY(-5px);box-shadow:0 15px 45px rgba(245,196,0,0.15);}
+.bpri span,.bpri i{position:relative;z-index:1}
+.bpri:hover span,.bpri:hover i{color:var(--w)}
+
+.bsec{display:inline-flex;align-items:center;gap:12px;color:rgba(242,241,236,.4);padding:18px 38px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(242,241,236,.1);transition:color .3s,border-color .3s,transform .3s,background .3s}
+.bsec:hover{color:var(--y);border-color:rgba(245,196,0,.4);transform:translateY(-4px);background:rgba(245,196,0,.04)}
+
+.hscr{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%) translateY(15px);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:5;opacity:0;animation:hscrFade .6s ease 3.3s forwards}
+.hscr-lbl{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(242,241,236,.18)}
+.hscr-m{width:22px;height:36px;border:1px solid rgba(245,196,0,.2);border-radius:18px;display:flex;justify-content:center;padding-top:7px}
+.hscr-d{width:2px;height:6px;background:var(--y);border-radius:2px;animation:scD 2.2s ease-in-out infinite}
+@keyframes scD{0%,100%{transform:translateY(0);opacity:1}55%{transform:translateY(9px);opacity:0}}
+
+/* ═══════════ TICKER ═══════════ */
+.tkr{height:54px;background:var(--y);overflow:hidden;display:flex;align-items:center;position:relative}
+.tkr::before,.tkr::after{content:'';position:absolute;top:0;height:100%;width:100px;z-index:2}
+.tkr::before{left:0;background:linear-gradient(to right,var(--y),transparent)}
+.tkr::after{right:0;background:linear-gradient(to left,var(--y),transparent)}
+.tkr-t{display:flex;animation:tkrA 25s linear infinite;white-space:nowrap}
+@keyframes tkrA{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tkr-i{display:inline-flex;align-items:center;gap:1.2rem;padding:0 3.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--b);border-right:1px solid rgba(0,0,0,.07)}
+.tkr-i b{font-size:1rem;font-family:'Outfit',sans-serif;font-weight:800;}
+.tkr-dot{width:4px;height:4px;background:rgba(0,0,0,.15);border-radius:50%}
+
+/* ═══════════ UTILITIES ═══════════ */
+.sec{padding:180px 5rem}
+.sec.s2{background:var(--b2)}
+.sec.s3{background:var(--b3)}
+.si{max-width:1400px;margin:0 auto}
+
+.chip{display:inline-flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--y);margin-bottom:1.6rem}
+.chip::before{content:'';width:20px;height:1px;background:var(--y)}
+.chip.dk{color:rgba(5,5,10,.5)}
+.chip.dk::before{background:rgba(5,5,10,.4)}
+
+.disp{font-family:'Outfit',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2.5rem,5vw,5rem);line-height:1.1;letter-spacing:.04em;color:var(--w);margin-bottom:1.5rem}
+.disp .it{font-family:inherit;font-weight:800;font-style:normal;text-transform:uppercase;color:var(--y);font-size:1em;letter-spacing:inherit}
+.disp .yw{color:var(--y)}
+.disp.dk{color:var(--b)}
+
+.rv,.rl,.rr,.rs{opacity:0;transition:opacity 1s var(--ez),transform 1s var(--ez)}
+.rv{transform:translateY(80px)}
+.rl{transform:translateX(-80px)}
+.rr{transform:translateX(80px)}
+.rs{transform:scale(.92)}
+.rv.on,.rl.on,.rr.on,.rs.on{opacity:1;transform:none}
+
+/* ═══════════ ABOUT ═══════════ */
+.about-g{display:grid;grid-template-columns:1fr 1fr;min-height:92vh; gap:4rem}
+.about-left{position:relative;overflow:hidden; border-radius:24px;}
+.about-left img{width:100%;height:100%;object-fit:cover;filter:grayscale(15%) contrast(1.06);transform:scale(1.07);transition:transform 1.6s var(--ez)}
+.about-left:hover img{transform:scale(1)}
+.about-left-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(5,5,10,.6),transparent 55%),linear-gradient(to top,rgba(5,5,10,.85),transparent 50%)}
+.about-acc{position:absolute;top:0;right:0;width:3px;height:100%;background:var(--y)}
+.about-acc::before{content:'';position:absolute;right:10px;top:0;width:1px;height:100%;background:rgba(245,196,0,.15)}
+.about-badge{position:absolute;bottom:4rem;left:4rem;background:var(--y);padding:1.6rem 2.2rem;box-shadow:0 20px 50px rgba(245,196,0,.2);border-radius:16px;}
+.ab-num{font-family:'Outfit',sans-serif;font-weight:800;font-size:3rem;line-height:1;letter-spacing:.04em;color:var(--b)}
+.ab-lbl{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(5,5,10,.55);margin-top:0.3rem;}
+
+.about-right{background:transparent;padding:60px 0;display:flex;flex-direction:column;justify-content:center;position:relative}
+.ab-p{font-size:1.05rem;color:rgba(242,241,236,.7);line-height:1.8;font-weight:400;margin-bottom:1.2rem}
+.ab-p strong{color:var(--y);font-weight:600}
+.pillars{margin-top:4rem;border-top:1px solid rgba(245,196,0,.08)}
+.pill{display:grid;grid-template-columns:30px 52px 1fr 20px;align-items:center;gap:1.8rem;padding:1.7rem 0;border-bottom:1px solid rgba(242,241,236,.04);cursor:default;position:relative;transition:padding-left .4s var(--ez)}
+.pill::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(245,196,0,.03),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ez)}
+.pill:hover::after{transform:scaleX(1)}
+.pill:hover{padding-left:8px}
+.pill-n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.55rem;color:var(--y);opacity:.3}
+.pill-ic{width:52px;height:52px;border:1px solid rgba(245,196,0,.14);display:flex;align-items:center;justify-content:center;color:var(--y);font-size:.9rem;transition:all .35s var(--ez);border-radius:12px;}
+.pill:hover .pill-ic{background:var(--y);color:var(--b);border-color:var(--y);box-shadow:0 8px 24px rgba(245,196,0,.2)}
+.pill-tx h4{font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:600;color:var(--w);margin-bottom:5px}
+.pill-tx p{font-size:.85rem;color:var(--g);line-height:1.6}
+.pill-arr{color:rgba(245,196,0,.18);font-size:.6rem;transition:color .3s,transform .3s}
+.pill:hover .pill-arr{color:var(--y);transform:translateX(5px)}
+
+/* ═══════════ PRODUCTS ═══════════ */
+.prod-sec{background:var(--b);overflow:hidden;position:relative}
+.prod-sec::before{content:'EBOOK';font-family:'Outfit',sans-serif;font-weight:800;text-transform:uppercase;font-size:25vw;position:absolute;bottom:-8%;left:-3%;color:rgba(245,196,0,.015);line-height:1;pointer-events:none;letter-spacing:-.03em;z-index:0}
+.prod-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:7rem;gap:2rem;position:relative;z-index:1}
+.prod-hdtxt{max-width:400px;font-size:.95rem;color:var(--g);line-height:1.8;font-weight:400}
+
+.ebooks{display:grid;grid-template-columns:repeat(3,1fr);gap:4rem;position:relative;z-index:2}
+
+.ebc{position:relative;cursor:pointer}
+.ebc:hover .ebc-cover{
+  transform:rotateY(-18deg) rotateX(4deg) translateY(-8px);
+  box-shadow:-25px 30px 60px rgba(0,0,0,.8), 0 15px 45px rgba(245,196,0,.15);
+}
+.ebc:nth-child(2){transform:translateY(30px)}
+.ebc:nth-child(3){transform:translateY(60px)}
+
+.ebc-book{width:100%;aspect-ratio:3/4.2;perspective:900px;margin-bottom:2.2rem;position:relative}
+.ebc-cover{
+  width:100%;height:100%;position:relative;
+  transform-style:preserve-3d;
+  transition:all .7s var(--ez);
+  box-shadow:-10px 12px 30px rgba(0,0,0,.7),-20px 20px 60px rgba(0,0,0,.4);
+  border-radius:12px;
+}
+.ebc-cover::before{content:'';position:absolute;left:-14px;top:0;width:14px;height:100%;background:linear-gradient(to right,rgba(0,0,0,.9),rgba(0,0,0,.5));border-right:1px solid rgba(245,196,0,.15);border-radius:6px 0 0 6px;}
+.ebc-cover::after{content:'';position:absolute;right:-7px;top:3px;width:7px;height:calc(100% - 6px);background:repeating-linear-gradient(to bottom,#c8c7c0 0,#c8c7c0 1px,#dddcd5 1px,#dddcd5 3px);box-shadow:2px 0 6px rgba(0,0,0,.4)}
+
+.ebc-face{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:2.5rem 2.2rem;overflow:hidden;position:relative; border-radius:12px;}
+.ebc-face::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.06) 0%,transparent 50%);pointer-events:none}
+.ebc-face::before{content:'';position:absolute;top:-100%;left:-100%;width:60%;height:200%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);transform:skewX(-15deg);transition:left .6s var(--ez)}
+.ebc:hover .ebc-face::before{left:200%}
+
+.ebc-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid rgba(245,196,0,.25);padding:5px 13px;backdrop-filter:blur(12px);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;color:var(--y);width:fit-content; border-radius:30px;}
+.ebc-ser{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,241,236,.5);margin-bottom:.7rem}
+.ebc-tit{font-family:'Outfit',sans-serif;font-size:1.8rem;font-weight:700;line-height:1.2;color:var(--w)}
+.ebc-tit em{font-weight:700;font-style:normal;color:var(--y)}
+.ebc-auth{margin-top:.8rem;font-size:.7rem;color:rgba(242,241,236,.4);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;}
+
+.ebc-fbadge{position:absolute;top:-16px;right:-16px;width:66px;height:66px;background:var(--y);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:1rem;color:var(--b);line-height:1;box-shadow:0 10px 30px rgba(245,196,0,.45);z-index:5;transition:transform .35s var(--ez)}
+.ebc-fbadge small{font-size:.45rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(5,5,10,.6);margin-top:2px;}
+.ebc:hover .ebc-fbadge{transform:scale(1.12) rotate(6deg)}
+
+.ebc-info{padding:0 .5rem}
+.ebc-stars{display:flex;gap:3px;align-items:center;margin-bottom:.8rem}
+.ebc-stars i{font-size:.65rem;color:var(--y)}
+.ebc-stars span{font-size:.75rem;color:var(--g);margin-left:6px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;}
+.ebc-name{font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:700;color:var(--w);margin-bottom:.6rem;line-height:1.3}
+.ebc-desc{font-size:.85rem;color:var(--g);line-height:1.7;font-weight:400;margin-bottom:1.6rem}
+.ebc-bot{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.ebc-pr{display:flex;flex-direction:column}
+.ebc-pr-lbl{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin-bottom:4px}
+.ebc-pr-val{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.8rem;color:var(--y);letter-spacing:.02em;line-height:1}
+.ebc-pr-old{font-size:.75rem;color:var(--g2);text-decoration:line-through;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;margin-top:4px;}
+
+.ebc-btn{display:inline-flex;align-items:center;gap:9px;background:var(--y);color:var(--b);padding:14px 28px;font-size:.7rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;flex-shrink:0;position:relative;overflow:hidden;transition:all 0.5s cubic-bezier(0.23, 1, 0.32, 1); border:none; cursor:pointer;}
+.ebc-btn::before{content:'';position:absolute;inset:0;background:rgba(5,5,10,.12);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ez)}
+.ebc-btn:hover::before{transform:scaleX(1)}
+.ebc-btn:hover{transform:translateY(-5px);box-shadow:0 15px 45px rgba(245,196,0,0.15)}
+.ebc-btn>*{position:relative;z-index:1}
+
+.bundle{margin-top:6rem; background:rgba(255, 255, 255, 0.02); backdrop-filter:blur(24px); border:1px solid rgba(255, 255, 255, 0.06); box-shadow:0 10px 40px rgba(0,0,0,0.4); border-radius:24px; padding:4rem 5rem; display:flex; align-items:center; justify-content:space-between; gap:3rem; position:relative; overflow:hidden; z-index:2}
+.bundle::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--y),rgba(245,196,0,0.2))}
+.bundle::after{content:'BUNDLE';font-family:'Outfit',sans-serif;font-weight:800;font-size:9rem;position:absolute;right:-3%;top:50%;transform:translateY(-50%);color:rgba(245,196,0,.03);pointer-events:none;line-height:1}
+.bundle-l h3{font-family:'Outfit',sans-serif;font-weight:800;text-transform:uppercase;font-size:2rem;letter-spacing:.04em;color:var(--w);line-height:1.2;margin-bottom:.8rem}
+.bundle-l h3 b{color:var(--y)}
+.bundle-l p{font-size:.95rem;color:var(--g);line-height:1.7;max-width:500px}
+.bundle-l .bprice{display:inline-flex;align-items:baseline;gap:.8rem;margin-top:1.2rem}
+.bundle-l .bprice strong{font-family:'Outfit',sans-serif;font-weight:800;font-size:2.2rem;color:var(--y);letter-spacing:.02em;line-height:1}
+.bundle-l .bprice s{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.85rem;color:var(--g2)}
+.bundle-r{display:flex;flex-direction:column;gap:1rem;flex-shrink:0}
+
+/* ═══════════ TOPICS ═══════════ */
+.topic-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5.5rem;gap:2rem}
+.topic-sub{max-width:360px;font-size:.95rem;color:var(--g);line-height:1.8;font-weight:400}
+
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4rem;background:transparent;border:none;}
+.tc{background:rgba(255, 255, 255, 0.02); backdrop-filter:blur(24px); border:1px solid rgba(255, 255, 255, 0.06); box-shadow:0 10px 40px rgba(0,0,0,0.4); padding:3.8rem 3.2rem; position:relative; overflow:hidden; cursor:default; transition:all 0.5s cubic-bezier(0.23, 1, 0.32, 1); border-radius:24px;}
+.tc-gw{position:absolute;width:320px;height:320px;background:radial-gradient(circle,rgba(245,196,0,.11) 0%,transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);transition:transform .65s var(--ez);pointer-events:none}
+.tc:hover .tc-gw{transform:translate(-50%,-50%) scale(1.1)}
+.tc:hover{transform:translateY(-5px); box-shadow:0 15px 45px rgba(245,196,0,0.15); background:rgba(255, 255, 255, 0.04);}
+.tc-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--y),rgba(245,196,0,.3));transform:scaleX(0);transform-origin:left;transition:transform .75s var(--ez)}
+.tc:hover .tc-bar{transform:scaleX(1)}
+.tc:hover .tc-ic{background:var(--y);color:var(--b);border-color:var(--y);box-shadow:0 6px 20px rgba(245,196,0,.25)}
+.tc:hover .tc-nm{color:var(--y)}
+.tc-n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.55rem;color:var(--g);letter-spacing:.22em;margin-bottom:2rem;text-transform:uppercase;}
+.tc-ic{width:54px;height:54px;border:1px solid rgba(242,241,236,.07);display:flex;align-items:center;justify-content:center;color:var(--g);font-size:1.1rem;margin-bottom:2rem;transition:all .4s var(--ez);border-radius:12px;}
+.tc-nm{font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:700;color:var(--w);margin-bottom:.8rem;transition:color .4s;line-height:1.3}
+.tc-ds{font-size:.85rem;color:var(--g);line-height:1.7;font-weight:400}
+
+/* ═══════════ VIDEOS ═══════════ */
+.vid-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4.5rem;gap:2rem}
+.bgh{display:inline-flex;align-items:center;gap:10px;color:rgba(242,241,236,.3);padding:13px 26px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;border:1px solid rgba(242,241,236,.09);transition:color .3s,border-color .3s,transform .3s;border-radius:30px;}
+.bgh:hover{color:var(--y);border-color:rgba(245,196,0,.35);transform:translateY(-2px)}
+
+.vlay{display:grid;grid-template-columns:1.65fr 1fr;grid-template-rows:1fr 1fr;gap:4rem;background:transparent;min-height:720px;}
+.vi{position:relative;overflow:hidden;cursor:pointer; background:rgba(255, 255, 255, 0.02); backdrop-filter:blur(24px); border:1px solid rgba(255, 255, 255, 0.06); box-shadow:0 10px 40px rgba(0,0,0,0.4); border-radius:24px; transition:all 0.5s cubic-bezier(0.23, 1, 0.32, 1);}
+.vi:first-child{grid-row:span 2}
+.vi-bg{width:100%;height:100%;transition:transform .9s var(--ez)}
+.vi:hover{transform:translateY(-5px); box-shadow:0 15px 45px rgba(245,196,0,0.15);}
+.vi:hover .vi-bg{transform:scale(1.08)}
+.vi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,10,.97) 0%,rgba(5,5,10,.2) 50%,transparent 100%);transition:opacity .4s}
+.vi:hover .vi-ov{opacity:.9}
+.vi-cnt{position:absolute;inset:0;padding:2.5rem;display:flex;flex-direction:column;justify-content:flex-end}
+.vi:first-child .vi-cnt{padding:3.5rem}
+.vi-cat{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--y);margin-bottom:.8rem}
+.vi-tt{font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:600;color:var(--w);line-height:1.4;margin-bottom:.9rem}
+.vi:first-child .vi-tt{font-size:1.6rem}
+.vi-inf{display:flex;gap:1.5rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.6rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(242,241,236,.4)}
+.vi-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.65);width:56px;height:56px;border:1.5px solid var(--y);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--y);font-size:.9rem;padding-left:3px;opacity:0;transition:opacity .4s,transform .4s,background .3s,box-shadow .3s}
+.vi:hover .vi-play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.vi:hover .vi-play:hover{background:var(--y);color:var(--b);box-shadow:0 0 40px rgba(245,196,0,.5)}
+
+/* ═══════════ GALLERY ═══════════ */
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.g-item{border-radius:24px;overflow:hidden;aspect-ratio:1;position:relative;background:var(--b3);border:1px solid rgba(255,255,255,0.06);box-shadow:0 10px 40px rgba(0,0,0,0.4);cursor:pointer;}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s var(--ez), filter 0.6s var(--ez);filter:grayscale(30%);}
+.g-item:hover img{transform:scale(1.1);filter:grayscale(0%);}
+
+/* ═══════════ DISKUSI (COMMENTS) ═══════════ */
+.com-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:4rem}
+.com-form-wrap{background:rgba(255, 255, 255, 0.02);backdrop-filter:blur(24px);border:1px solid rgba(255, 255, 255, 0.06);box-shadow:0 10px 40px rgba(0,0,0,0.4);padding:3rem;border-radius:24px;height:fit-content}
+.com-list{display:flex;flex-direction:column;gap:1.5rem;max-height:550px;overflow-y:auto;padding-right:1rem}
+.com-list::-webkit-scrollbar{width:6px}
+.com-list::-webkit-scrollbar-track{background:rgba(255,255,255,0.02);border-radius:10px}
+.com-list::-webkit-scrollbar-thumb{background:var(--y);border-radius:10px}
+.c-item{background:rgba(255, 255, 255, 0.02);border:1px solid rgba(255, 255, 255, 0.04);padding:1.5rem;border-radius:16px;display:flex;gap:1.2rem;transition:all 0.4s var(--ez)}
+.c-item:hover{transform:translateY(-4px);border-color:rgba(245,196,0,0.2);box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.c-av{width:45px;height:45px;border-radius:50%;background:var(--y);color:var(--b);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:1.3rem;flex-shrink:0}
+.c-det{flex:1}
+.c-det h4{font-family:'Outfit',sans-serif;font-weight:700;color:var(--w);font-size:1rem;margin-bottom:0.4rem;display:flex;justify-content:space-between;align-items:center}
+.c-det h4 span{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:0.65rem;color:var(--g);text-transform:uppercase;letter-spacing:0.05em;}
+.c-det p{font-size:0.9rem;color:rgba(242,241,236,0.7);line-height:1.7}
+
+/* ═══════════ QUOTE (PENGECUALIAN FONT CORMORANT) ═══════════ */
+.qsec{background:var(--y);padding:140px 5rem;position:relative;overflow:hidden}
+.qsec::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:42vw;position:absolute;top:-25%;left:-5%;color:rgba(0,0,0,.04);line-height:1;pointer-events:none}
+.qinn{max-width:1000px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.qmark{font-family:'Cormorant Garamond',serif;font-size:7rem;color:rgba(5,5,10,.08);line-height:.4;display:block;margin-bottom:2rem}
+.qtxt{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.2vw,3.6rem);font-style:italic;font-weight:400;color:var(--b);line-height:1.3;margin-bottom:2.5rem}
+.qauth{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(5,5,10,.4);display:inline-flex;align-items:center;gap:1.2rem}
+.qauth::before,.qauth::after{content:'';width:38px;height:1px;background:rgba(5,5,10,.2)}
+
+/* ═══════════ CONTACT ═══════════ */
+.ctwrap{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.ctlft{background:var(--y);padding:120px 5.5rem;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.ctlft::after{content:'CONNECT';font-family:'Outfit',sans-serif;font-weight:800;text-transform:uppercase;font-size:14vw;position:absolute;bottom:-6%;left:-3%;color:rgba(0,0,0,.05);line-height:1;pointer-events:none;white-space:nowrap;letter-spacing:-.03em}
+.ct-chip{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(5,5,10,.5);margin-bottom:1.5rem;display:inline-flex;align-items:center;gap:10px}
+.ct-chip::before{content:'';width:20px;height:1px;background:rgba(5,5,10,.4)}
+.ct-tit{font-family:'Outfit',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2.5rem,4.5vw,4.5rem);letter-spacing:.02em;color:var(--b);line-height:1.1}
+.ct-tit em{font-weight:800;font-style:normal;text-transform:uppercase;color:var(--b);}
+.ct-sub{font-size:.95rem;color:rgba(5,5,10,.6);line-height:1.8;font-weight:500;margin-top:1.5rem;max-width:360px}
+.ctlinks{border-top:1px solid rgba(5,5,10,.1);position:relative;z-index:2}
+.ctlnk{display:flex;align-items:center;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid rgba(5,5,10,.08);transition:padding-left .4s var(--ez);position:relative}
+.ctlnk::before{content:'';position:absolute;left:-5.5rem;top:0;height:100%;width:0;background:rgba(5,5,10,.06);transition:width .4s var(--ez)}
+.ctlnk:hover::before{width:calc(100% + 5.5rem)}
+.ctlnk:hover{padding-left:10px}
+.ctlnk-ic{width:42px;height:42px;background:rgba(5,5,10,.1);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;transition:background .3s,color .3s; border-radius:50%;}
+.ctlnk:hover .ctlnk-ic{background:var(--b);color:var(--y)}
+.ctlnk-lb strong{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:4px;font-family:'Plus Jakarta Sans',sans-serif;}
+.ctlnk-lb span{font-size:.85rem;color:rgba(5,5,10,.6);font-weight:500;}
+
+.ctrt{background:var(--b3);padding:120px 5.5rem;display:flex;flex-direction:column;justify-content:center;position:relative}
+.ctrt::before{content:'';position:absolute;top:0;left:0;width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(245,196,0,.12),transparent)}
+.ctrt-tit{font-family:'Outfit',sans-serif;font-size:2rem;font-weight:300;color:var(--w);margin-bottom:3rem;line-height:1.3}
+.ctrt-tit span{font-weight:800;color:var(--y);font-size:1.2em;letter-spacing:.04em;text-transform:uppercase;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.fr{margin-bottom:.9rem}
+.fr input,.fr textarea{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(245,196,0,.14);padding:14px 0;color:var(--w);font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;font-weight:500;outline:none;transition:border-color .3s}
+.fr input::placeholder,.fr textarea::placeholder{color:rgba(242,241,236,.3);font-size:.9rem;font-weight:400;}
+.fr input:focus,.fr textarea:focus{border-bottom-color:var(--y)}
+.fr textarea{resize:none;height:95px}
+.bsnd{display:inline-flex;align-items:center;gap:12px;background:var(--y);color:var(--b);border:none;padding:17px 44px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;margin-top:2rem;position:relative;overflow:hidden;transition:all 0.5s cubic-bezier(0.23, 1, 0.32, 1); border-radius:30px;}
+.bsnd::before{content:'';position:absolute;inset:0;background:rgba(5,5,10,.15);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ez)}
+.bsnd:hover::before{transform:scaleX(1)}
+.bsnd:hover{transform:translateY(-5px);box-shadow:0 15px 45px rgba(245,196,0,0.15)}
+.bsnd>*{position:relative;z-index:1}
+
+/* ═══════════ FOOTER ═══════════ */
+footer{background:var(--b);border-top:1px solid rgba(245,196,0,.07);padding:6rem 5rem 3.5rem}
+.ftop{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:5rem;padding-bottom:5rem;border-bottom:1px solid rgba(242,241,236,.04);margin-bottom:3.5rem}
+.fbrand-wm{font-family:'Outfit',sans-serif;font-weight:800;text-transform:uppercase;font-size:1.8rem;letter-spacing:.2em}
+.fbrand-wm b{color:var(--y)}
+.fbrand-desc{font-size:.9rem;color:var(--g);line-height:1.8;margin-top:.9rem;max-width:280px}
+.fbrand-b{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(245,196,0,.12);padding:8px 15px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,196,0,.5);margin-top:1.5rem; border-radius:20px;}
+.fcol h5{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;color:var(--y);margin-bottom:1.6rem}
+.fcol a{display:block;font-size:.85rem;color:var(--g);margin-bottom:.8rem;transition:color .3s,padding-left .3s;font-weight:500;}
+.fcol a:hover{color:var(--y);padding-left:6px}
+.fbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.fcopy{font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,241,236,.2)}
+.fsoc{display:flex;gap:.7rem}
+.fsoc a{width:40px;height:40px;border:1px solid rgba(245,196,0,.1);display:flex;align-items:center;justify-content:center;color:rgba(242,241,236,.3);font-size:.8rem;transition:all .3s; border-radius:50%;}
+.fsoc a:hover{background:var(--y);color:var(--b);border-color:var(--y);transform:translateY(-3px);box-shadow:0 8px 20px rgba(245,196,0,.25)}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:1100px){
+  .h-float-wrap{display:none}
+  .sec{padding:110px 2rem}.about-g,.ctwrap{grid-template-columns:1fr}
+  .about-left{height:450px}.about-right{padding:70px 2.5rem}
+  .ebooks{grid-template-columns:1fr 1fr}.ebc:nth-child(2),.ebc:nth-child(3){transform:none}
+  .tgrid{grid-template-columns:1fr 1fr}.vlay{grid-template-columns:1fr;grid-template-rows:repeat(3,300px);height:auto}
+  .vi:first-child{grid-row:span 1}.ctlft,.ctrt{padding:70px 2rem}
+  .ftop{grid-template-columns:1fr 1fr}.footer{padding:3rem 2rem}
+  .bundle{flex-direction:column;padding:2.5rem 2rem}.hsl{display:none}
+  #nav{padding:0 1.5rem}.nl{display:none}
+  .g-grid{grid-template-columns:repeat(2,1fr)}
+  .com-grid{grid-template-columns:1fr;gap:3rem}
+}
+@media(max-width:700px){
+  .ebooks{grid-template-columns:1fr}.tgrid{grid-template-columns:1fr}.fg2{grid-template-columns:1fr}.hbtns{flex-direction:column;align-items:center}
+  .g-grid{grid-template-columns:1fr}
+  .com-form-wrap{padding:2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="ld">
+  <div class="ld-ring">
+    <svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="44"/><circle class="prog" cx="45" cy="45" r="44" id="ldCirc"/></svg>
+    <div class="ld-icon"><i class="fas fa-brain"></i></div>
+  </div>
+  <div class="ld-wm">MGX <b>INSIGHT</b></div>
+  <div class="ld-n" id="ldN">0%</div>
+</div>
+
+<div id="gn"></div>
+<div id="cu"></div><div id="cu2"></div>
+
+<!-- ══ NAV ══ -->
+<header id="nav">
+  <a href="#home" class="nlogo">
+    <div class="nmark"><i class="fas fa-brain"></i></div>
+    <div class="nwm">MGX <b>INSIGHT</b></div>
+  </a>
+  <ul class="nl">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#products">Produk</a></li>
+    <li><a href="#topics">Topik</a></li>
+    <li><a href="#videos">Video</a></li>
+    <li><a href="#gallery">Galeri</a></li>
+    <li><a href="#comments">Diskusi</a></li>
+    <li><a href="#contact">Kontak</a></li>
+    <li><a href="https://youtube.com/@mgxinsight?si=qR9bOGmx6BiT2p14" target="_blank" class="nsub"><i class="fab fa-youtube"></i> Subscribe</a></li>
+  </ul>
+</header>
+
+<!-- ══ HERO ══ -->
+<section id="home" class="hero">
+  <canvas id="hcv"></canvas>
+  <div class="horb o1"></div><div class="horb o2"></div><div class="horb o3"></div>
+  <div class="hgrid"></div><div class="hvig"></div>
+  <div class="hsl hsl-l">MGX INSIGHT — EST. 2023</div>
+  <div class="hsl hsl-r">PSIKOLOGI · MINDSET · LIFE SKILLS</div>
+
+  <div class="hinn">
+    <!-- 3D Floating Accents -->
+    <div class="h-float-wrap f1"><div class="h-float"><i class="fas fa-brain" style="color:var(--y)"></i> Modern Psychology</div></div>
+    <div class="h-float-wrap f2"><div class="h-float"><i class="fas fa-arrow-trend-up" style="color:var(--y)"></i> Growth Mindset</div></div>
+    <div class="h-float-wrap f3"><div class="h-float"><i class="fas fa-bolt" style="color:var(--y)"></i> High Performance</div></div>
+
+    <div class="hbadge"><div class="hbadge-dot"></div> Channel Psikologi & Pengembangan Diri Premium</div>
+    <h1 class="htitle">
+      <span class="ht-row"><span class="ht-inner ht1">TEMUKAN</span></span>
+      <span class="ht-row"><span class="ht-inner ht2">Insight</span></span>
+      <span class="ht-row"><span class="ht-inner ht3">TERDALAM</span></span>
+    </h1>
+    <p class="hsub">Edukasi berbasis psikologi modern untuk membangun mindset kuat, mengelola emosi, dan mencapai versi terbaik dari diri Anda.</p>
+    <div class="hbtns">
+      <a href="https://youtube.com/@mgxinsight?si=qR9bOGmx6BiT2p14" target="_blank" class="bpri" style="border-radius:30px;"><i class="fab fa-youtube"></i><span>Tonton Channel</span></a>
+      <a href="#products" class="bsec" style="border-radius:30px;"><span>Lihat Produk Ebook</span><i class="fas fa-book-open"></i></a>
+    </div>
+  </div>
+  <div class="hscr">
+    <div class="hscr-lbl">Scroll untuk eksplorasi</div>
+    <div class="hscr-m"><div class="hscr-d"></div></div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="tkr">
+  <div class="tkr-t">
+    <div class="tkr-i"><b>10K+</b> Subscribers<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>500K</b> Total Views<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>50+</b> Video Premium<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>3</b> Ebook Eksklusif<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>Psikologi</b> Terapan<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>Growth</b> Mindset<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>Life Skills</b> Praktis<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>100K</b> Jam Tonton<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>10K+</b> Subscribers<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>500K</b> Total Views<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>50+</b> Video Premium<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>3</b> Ebook Eksklusif<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>Psikologi</b> Terapan<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>Growth</b> Mindset<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>Life Skills</b> Praktis<div class="tkr-dot"></div></div>
+    <div class="tkr-i"><b>100K</b> Jam Tonton<div class="tkr-dot"></div></div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="about-g sec">
+  <div class="about-left rl">
+    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="MGX Insight">
+    <div class="about-left-ov"></div>
+    <div class="about-acc"></div>
+    <div class="about-badge" style="border-radius:16px;"><div class="ab-num">2024</div><div class="ab-lbl">Est. Channel</div></div>
+  </div>
+  <div class="about-right rr">
+    <div>
+      <div class="chip">Tentang Kami</div>
+      <h2 class="disp">INSIGHT<br>YANG <span class="it">Mengubah</span><br>HIDUP</h2>
+      <p class="ab-p">MGX INSIGHT hadir sebagai ruang edukasi yang menjembatani <strong>ilmu psikologi modern</strong> dengan kehidupan nyata Anda — mudah dicerna, namun mendalam dan aplikatif.</p>
+      <p class="ab-p">Dengan pendekatan berbasis riset dan pengalaman nyata, kami membantu ribuan orang membangun fondasi mental yang kuat untuk hidup yang lebih <strong>bermakna dan sukses</strong>.</p>
+    </div>
+    <div class="pillars">
+      <div class="pill"><span class="pill-n">01</span><div class="pill-ic"><i class="fas fa-brain"></i></div><div class="pill-tx"><h4>Psikologi Modern</h4><p>Riset terbaru tentang perilaku & emosi manusia</p></div><i class="fas fa-arrow-right pill-arr"></i></div>
+      <div class="pill"><span class="pill-n">02</span><div class="pill-ic"><i class="fas fa-rocket"></i></div><div class="pill-tx"><h4>Growth Mindset</h4><p>Strategi terstruktur untuk perkembangan diri</p></div><i class="fas fa-arrow-right pill-arr"></i></div>
+      <div class="pill"><span class="pill-n">03</span><div class="pill-ic"><i class="fas fa-tools"></i></div><div class="pill-tx"><h4>Life Skills</h4><p>Keterampilan praktis untuk sukses berkelanjutan</p></div><i class="fas fa-arrow-right pill-arr"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCTS ══ -->
+<section id="products" class="sec prod-sec">
+  <div class="si">
+    <div class="prod-hd rv">
+      <div><div class="chip">Produk Digital</div><h2 class="disp">KOLEKSI <span class="it">Ebook</span><br>PREMIUM</h2></div>
+      <p class="prod-hdtxt">Panduan mendalam berbasis psikologi dan pengembangan diri yang bisa langsung Anda terapkan dalam kehidupan sehari-hari.</p>
+    </div>
+
+    <div class="ebooks">
+
+      <!-- Ebook 1 -->
+      <div class="ebc rv" style="transition-delay:.05s">
+        <div class="ebc-book">
+          <div class="ebc-fbadge">BEST<small>SELLER</small></div>
+          <div class="ebc-cover" style="background:linear-gradient(150deg,#0d0a00 0%,#2a1e00 35%,#8a6200 65%,#F5C400 100%)">
+            <div class="ebc-face">
+              <div class="ebc-tag"><i class="fas fa-crown"></i> Best Seller</div>
+              <div><div class="ebc-ser">MGX INSIGHT · VOL. 01</div><div class="ebc-tit">Psikologi <em>Mindset</em> Pemenang</div><div class="ebc-auth">by MGX Insight</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ebc-info">
+          <div class="ebc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>4.9 · 312 ulasan</span></div>
+          <div class="ebc-name">Psikologi Mindset Pemenang</div>
+          <div class="ebc-desc">Pelajari cara kerja otak dalam membentuk pola pikir sukses. Dilengkapi 40+ teknik psikologi terapan yang bisa langsung dipraktikkan setiap hari.</div>
+          <div class="ebc-bot">
+            <div class="ebc-pr"><span class="ebc-pr-lbl">Harga</span><span class="ebc-pr-val">Rp 97K</span><span class="ebc-pr-old">Rp 197K</span></div>
+            <button class="ebc-btn" style="border-radius:12px;" onclick="openPaymentModal('Psikologi Mindset Pemenang', 'Rp 97.000')"><i class="fas fa-shopping-bag"></i><span>Beli via GoPay</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ebook 2 -->
+      <div class="ebc rv" style="transition-delay:.18s">
+        <div class="ebc-book">
+          <div class="ebc-fbadge" style="background:linear-gradient(135deg,#e8b000,#F5C400)">HOT<small>DEAL</small></div>
+          <div class="ebc-cover" style="background:linear-gradient(150deg,#040414 0%,#0d1035 35%,#1f2d80 65%,#F5C400 100%)">
+            <div class="ebc-face">
+              <div class="ebc-tag"><i class="fas fa-fire"></i> Terlaris</div>
+              <div><div class="ebc-ser">MGX INSIGHT · VOL. 02</div><div class="ebc-tit">Seni <em>Mengelola</em> Emosi</div><div class="ebc-auth">by MGX Insight</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ebc-info">
+          <div class="ebc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>4.7 · 218 ulasan</span></div>
+          <div class="ebc-name">Seni Mengelola Emosi</div>
+          <div class="ebc-desc">Kuasai kecerdasan emosional dengan metode berbasis neurosains. Panduan praktis untuk hidup yang lebih tenang, fokus, dan produktif.</div>
+          <div class="ebc-bot">
+            <div class="ebc-pr"><span class="ebc-pr-lbl">Harga</span><span class="ebc-pr-val">Rp 79K</span><span class="ebc-pr-old">Rp 149K</span></div>
+            <button class="ebc-btn" style="border-radius:12px;" onclick="openPaymentModal('Seni Mengelola Emosi', 'Rp 79.000')"><i class="fas fa-shopping-bag"></i><span>Beli via GoPay</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ebook 3 -->
+      <div class="ebc rv" style="transition-delay:.32s">
+        <div class="ebc-book">
+          <div class="ebc-fbadge" style="background:linear-gradient(135deg,#d4ab00,#F5C400)">NEW<small>RELEASE</small></div>
+          <div class="ebc-cover" style="background:linear-gradient(150deg,#021008 0%,#072518 35%,#0e5028 65%,#F5C400 100%)">
+            <div class="ebc-face">
+              <div class="ebc-tag"><i class="fas fa-bolt"></i> Baru Rilis</div>
+              <div><div class="ebc-ser">MGX INSIGHT · VOL. 03</div><div class="ebc-tit"><em>Habit</em> Revolution 30 Hari</div><div class="ebc-auth">by MGX Insight</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="ebc-info">
+          <div class="ebc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>5.0 · 89 ulasan</span></div>
+          <div class="ebc-name">Habit Revolution 30 Hari</div>
+          <div class="ebc-desc">Program transformasi kebiasaan 30 hari berbasis psikologi perilaku. Rancang hidup baru Anda mulai dari hari ini, langkah demi langkah.</div>
+          <div class="ebc-bot">
+            <div class="ebc-pr"><span class="ebc-pr-lbl">Harga</span><span class="ebc-pr-val">Rp 89K</span><span class="ebc-pr-old">Rp 169K</span></div>
+            <button class="ebc-btn" style="border-radius:12px;" onclick="openPaymentModal('Habit Revolution 30 Hari', 'Rp 89.000')"><i class="fas fa-shopping-bag"></i><span>Beli via GoPay</span></button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /ebooks -->
+
+    <!-- Bundle Banner -->
+    <div class="bundle rv">
+      <div class="bundle-l">
+        <h3>BUNDLE <b>PAKET LENGKAP</b> — Hemat 60%</h3>
+        <p>Beli semua 3 ebook sekaligus dan mulai transformasi hidup Anda hari ini. Bonus: akses komunitas eksklusif MGX Insight + Q&A session bulanan.</p>
+        <div class="bprice"><strong>Rp 199K</strong><s>Rp 515K</s></div>
+      </div>
+      <div class="bundle-r">
+        <button class="bpri" style="border:none; cursor:pointer; font-size:.72rem; border-radius:30px;" onclick="openPaymentModal('Bundle 3 Ebook Lengkap', 'Rp 199.000')"><i class="fas fa-layer-group"></i><span>Beli Bundle via GoPay</span></button>
+        <a href="#" class="bsec" style="font-size:.65rem;padding:12px 28px;justify-content:center; border-radius:30px;"><span>Lihat Detail Bundle</span><i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ TOPICS ══ -->
+<section id="topics" class="sec s2">
+  <div class="si">
+    <div class="topic-hd rv">
+      <div><div class="chip">Topik Unggulan</div><h2 class="disp">AREA <span class="it">Eksplorasi</span></h2></div>
+      <p class="topic-sub">Jelajahi konten mendalam yang mengubah cara pandang Anda tentang diri sendiri dan dunia.</p>
+    </div>
+    <div class="tgrid rv">
+      <div class="tc"><div class="tc-gw"></div><div class="tc-bar"></div><div class="tc-n">// 01</div><div class="tc-ic"><i class="fas fa-brain"></i></div><h3 class="tc-nm">Psikologi</h3><p class="tc-ds">Pemahaman mendalam tentang perilaku manusia, emosi, pola pikir, dan dinamika interpersonal.</p></div>
+      <div class="tc"><div class="tc-gw"></div><div class="tc-bar"></div><div class="tc-n">// 02</div><div class="tc-ic"><i class="fas fa-seedling"></i></div><h3 class="tc-nm">Pengembangan Diri</h3><p class="tc-ds">Strategi praktis berbasis sains untuk mindset, produktivitas, dan potensi terbaik Anda.</p></div>
+      <div class="tc"><div class="tc-gw"></div><div class="tc-bar"></div><div class="tc-n">// 03</div><div class="tc-ic"><i class="fas fa-tools"></i></div><h3 class="tc-nm">Life Skills</h3><p class="tc-ds">Keterampilan esensial yang jarang diajarkan tapi krusial untuk sukses di setiap aspek hidup.</p></div>
+      <div class="tc"><div class="tc-gw"></div><div class="tc-bar"></div><div class="tc-n">// 04</div><div class="tc-ic"><i class="fas fa-chart-line"></i></div><h3 class="tc-nm">Mindset Sukses</h3><p class="tc-ds">Bangun mentalitas pemenang, resilience, dan kebiasaan para pemimpin dan inovator dunia.</p></div>
+      <div class="tc"><div class="tc-gw"></div><div class="tc-bar"></div><div class="tc-n">// 05</div><div class="tc-ic"><i class="fas fa-users"></i></div><h3 class="tc-nm">Hubungan & Komunikasi</h3><p class="tc-ds">Seni membangun relasi sehat dan komunikasi asertif yang berpengaruh positif.</p></div>
+      <div class="tc"><div class="tc-gw"></div><div class="tc-bar"></div><div class="tc-n">// 06</div><div class="tc-ic"><i class="fas fa-medal"></i></div><h3 class="tc-nm">Motivasi & Inspirasi</h3><p class="tc-ds">Cerita nyata dan strategi konkret agar Anda terus tumbuh dan berkembang tanpa henti.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VIDEOS ══ -->
+<section id="videos" class="sec s3">
+  <div class="si">
+    <div class="vid-hd rv">
+      <div><div class="chip">Konten Premium</div><h2 class="disp">VIDEO <span class="it">Terbaru</span></h2></div>
+      <a href="https://youtube.com/@mgxinsight?si=qR9bOGmx6BiT2p14" target="_blank" class="bgh">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+    </div>
+    
+    <!-- DYNAMIC YOUTUBE CONTAINER -->
+    <div id="youtube-container" class="vlay rv"></div>
+
+    <div style="text-align:center;margin-top:4.5rem" class="rv">
+      <a href="https://youtube.com/@mgxinsight?si=qR9bOGmx6BiT2p14" target="_blank" class="bpri" style="font-size:.78rem;padding:18px 54px; border-radius:30px;"><i class="fab fa-youtube"></i><span>Lihat Semua Video</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALERI ══ -->
+<section id="gallery" class="sec">
+  <div class="si">
+    <div class="topic-hd rv">
+      <div><div class="chip">Galeri Kami</div><h2 class="disp">MOMEN <span class="it">Eksklusif</span></h2></div>
+      <p class="topic-sub">Dokumentasi perjalanan, event offline, dan proses di balik layar pembuatan konten edukasi kami.</p>
+    </div>
+    <div class="g-grid rv">
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=80" alt="Galeri 1"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1552581234-26160f608093?auto=format&fit=crop&w=600&q=80" alt="Galeri 2"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80" alt="Galeri 3"></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80" alt="Galeri 4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DISKUSI ══ -->
+<section id="comments" class="sec s2">
+  <div class="si">
+    <div class="topic-hd rv">
+      <div><div class="chip">Ruang Diskusi</div><h2 class="disp">SUARA <span class="it">Komunitas</span></h2></div>
+    </div>
+    <div class="com-grid">
+      <div class="com-form-wrap rv">
+        <h3 class="ctrt-tit" style="font-size:1.6rem; margin-bottom:1.5rem; text-transform:uppercase; font-weight:800;">TINGGALKAN <span>JEJAK</span></h3>
+        <form id="discussForm">
+          <div class="fr"><input type="text" id="cName" placeholder="Nama Panggilan" required></div>
+          <div class="fr"><textarea id="cText" placeholder="Tulis komentar atau request topik di sini..." required></textarea></div>
+          <button type="submit" class="bsnd" style="width:100%; justify-content:center;"><span>KIRIM KOMENTAR</span><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+      <div class="com-list rv" id="commentList">
+        <!-- Komentar akan di-render via JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ QUOTE ══ -->
+<div class="qsec rv">
+  <div class="qinn">
+    <span class="qmark">"</span>
+    <p class="qtxt">Perubahan terbesar dalam hidupmu dimulai dari perubahan terkecil dalam cara berpikirmu.</p>
+    <div class="qauth">MGX INSIGHT</div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="ctwrap">
+  <div class="ctlft rl">
+    <div>
+      <div class="ct-chip">Hubungi Kami</div>
+      <h2 class="ct-tit">MARI<br><em>TERHUBUNG</em><br>BERSAMA</h2>
+      <p class="ct-sub">Punya pertanyaan, kolaborasi, atau ingin berbagi cerita? Kami selalu siap mendengar dan merespons.</p>
+    </div>
+    <div class="ctlinks">
+      <a href="https://youtube.com/@mgxinsight?si=qR9bOGmx6BiT2p14" target="_blank" class="ctlnk"><div class="ctlnk-ic"><i class="fab fa-youtube"></i></div><div class="ctlnk-lb"><strong>YouTube</strong><span>@mgxinsight</span></div></a>
+      <a href="#" class="ctlnk"><div class="ctlnk-ic"><i class="fab fa-instagram"></i></div><div class="ctlnk-lb"><strong>Instagram</strong><span>@mgx_insight</span></div></a>
+      <a href="#" class="ctlnk"><div class="ctlnk-ic"><i class="fab fa-whatsapp"></i></div><div class="ctlnk-lb"><strong>WhatsApp</strong><span>+62 812-3456-7890</span></div></a>
+      <a href="mailto:hello@mgxinsight.com" class="ctlnk"><div class="ctlnk-ic"><i class="fas fa-envelope"></i></div><div class="ctlnk-lb"><strong>Email</strong><span>hello@mgxinsight.com</span></div></a>
+    </div>
+  </div>
+  <div class="ctrt rr">
+    <h3 class="ctrt-tit" style="font-weight:800; text-transform:uppercase;">KIRIM <span>PESAN</span><br>UNTUK KAMI</h3>
+    <form id="cForm">
+      <div class="fg2">
+        <div class="fr"><input type="text" placeholder="Nama Lengkap" required></div>
+        <div class="fr"><input type="email" placeholder="Alamat Email" required></div>
+      </div>
+      <div class="fr"><input type="text" placeholder="Subjek Pesan"></div>
+      <div class="fr"><textarea placeholder="Tulis pesan Anda..."></textarea></div>
+      <button type="submit" class="bsnd"><span>Kirim Pesan</span><i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="ftop">
+    <div>
+      <div class="fbrand-wm">MGX <b>INSIGHT</b></div>
+      <p class="fbrand-desc">Channel edukasi psikologi dan pengembangan diri untuk generasi yang ingin terus bertumbuh dan berkembang tanpa henti.</p>
+      <div class="fbrand-b"><i class="fab fa-youtube"></i> 10K+ Subscribers</div>
+    </div>
+    <div class="fcol"><h5>Navigasi</h5><a href="#about">Tentang Kami</a><a href="#products">Produk Ebook</a><a href="#topics">Topik</a><a href="#videos">Video</a><a href="#gallery">Galeri</a><a href="#comments">Diskusi</a><a href="#contact">Kontak</a></div>
+    <div class="fcol"><h5>Produk</h5><a href="#">Mindset Pemenang</a><a href="#">Mengelola Emosi</a><a href="#">Habit Revolution</a><a href="#">Bundle Lengkap</a></div>
+    <div class="fcol"><h5>Platform</h5><a href="https://youtube.com/@mgxinsight" target="_blank">YouTube</a><a href="#">Instagram</a><a href="#">WhatsApp</a><a href="mailto:hello@mgxinsight.com">Email</a></div>
+  </div>
+  <div class="fbot">
+    <p class="fcopy">© 2024 MGX INSIGHT — All rights reserved</p>
+    <p class="fcopy">Dibuat dengan <span style="color:var(--y)">♥</span> untuk pertumbuhan Anda</p>
+    <div class="fsoc">
+      <a href="https://youtube.com/@mgxinsight" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- GOPAY PAYMENT MODAL -->
+<div id="payModal" style="position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); z-index:999999; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.4s;">
+  <div style="background:rgba(10,10,15,0.9); border:1px solid rgba(245,196,0,0.2); padding:40px; border-radius:24px; max-width:400px; width:90%; text-align:center; position:relative; box-shadow:0 25px 50px rgba(0,0,0,0.5);">
+    <button onclick="closePaymentModal()" style="position:absolute; right:20px; top:20px; background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif;">&times;</button>
+    <h3 style="font-family:'Outfit',sans-serif; font-weight:800; text-transform:uppercase; font-size:1.6rem; color:#fff; letter-spacing:1px; margin-bottom:5px;">Selesaikan Pembayaran</h3>
+    <p id="payTitle" style="color:var(--y); font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.15em; font-size:0.65rem; margin-bottom:20px;"></p>
+    <div id="qrContainer" style="background:#fff; padding:20px; border-radius:16px; margin:0 auto 25px; display:inline-block; border:4px solid var(--y);">
+      <i class="fas fa-qrcode" style="font-size:8rem; color:#000;"></i>
+    </div>
+    <h2 id="payPrice" style="font-family:'Outfit',sans-serif; font-weight:800; font-size:2.2rem; color:#y; margin-bottom:20px;"></h2>
+    <div id="payStatus" style="display:none; flex-direction:column; align-items:center; gap:15px; margin-bottom:25px;">
+      <i id="payIcon" class="fas fa-circle-notch fa-spin" style="font-size:3rem; color:var(--y);"></i>
+      <p id="payText" style="color:#fff; font-size:1.1rem; font-family:'Plus Jakarta Sans',sans-serif;"></p>
+    </div>
+    <button id="btnSimulate" onclick="processPayment()" style="width:100%; background:var(--y); color:#000; border:none; padding:18px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:2px; border-radius:12px; cursor:pointer; transition:transform 0.3s;">[SIMULASI] SAYA SUDAH BAYAR</button>
+  </div>
+</div>
+
+<script>
+/* ── DYNAMIC YOUTUBE SECTION LOGIC ── */
+const YOUTUBE_VIDEOS = [
+  {id:1, title:"Rahasia Psikologi Manipulasi", views:"1.2M Views", date:"2 Hari Lalu", category:"Psikologi Gelap", duration:"18:20", bg:"linear-gradient(150deg,#030312 0%,#0d0a35 45%,#281500 75%,#F5C400 100%)"}, 
+  {id:2, title:"Cara Uang Bekerja (Aturan 1%)", views:"850K Views", date:"5 Hari Lalu", category:"Finansial", duration:"22:15", bg:"linear-gradient(150deg,#0e0318 0%,#4a0e42 60%,#F5C400 100%)"}, 
+  {id:3, title:"Stoikisme: Seni Bersikap Tenang", views:"2.1M Views", date:"1 Minggu Lalu", category:"Mindset", duration:"14:05", bg:"linear-gradient(150deg,#010d1a 0%,#063050 60%,#F5C400 100%)"}
+];
+
+function renderVideos() {
+  const container = document.getElementById('youtube-container');
+  if (!container) return;
+  let html = '';
+  YOUTUBE_VIDEOS.forEach((vid) => {
+    html += `
+      <div class="vi" onclick="window.open('https://youtube.com/@mgxinsight','_blank')">
+        <div class="vi-bg" style="background:${vid.bg};width:100%;height:100%"></div>
+        <div class="vi-ov"></div><div class="vi-play"><i class="fas fa-play"></i></div>
+        <div class="vi-cnt">
+          <div class="vi-cat">${vid.category}</div>
+          <div class="vi-tt">${vid.title}</div>
+          <div class="vi-inf"><span>${vid.date}</span><span>${vid.duration}</span><span>${vid.views}</span></div>
+        </div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+window.addEventListener('load', renderVideos);
+
+/* ── GOPAY MODAL & AUTO-DOWNLOAD LOGIC ── */
+function openPaymentModal(title, price) {
+  document.getElementById('payTitle').innerText = title;
+  document.getElementById('payPrice').innerText = price;
+  document.getElementById('payModal').style.opacity = '1';
+  document.getElementById('payModal').style.pointerEvents = 'auto';
+  document.getElementById('qrContainer').style.display = 'inline-block';
+  document.getElementById('payStatus').style.display = 'none';
+  document.getElementById('btnSimulate').style.display = 'block';
+}
+
+function closePaymentModal() {
+  document.getElementById('payModal').style.opacity = '0';
+  document.getElementById('payModal').style.pointerEvents = 'none';
+}
+
+function processPayment() {
+  document.getElementById('qrContainer').style.display = 'none';
+  document.getElementById('btnSimulate').style.display = 'none';
+  const status = document.getElementById('payStatus');
+  const icon = document.getElementById('payIcon');
+  const text = document.getElementById('payText');
+  status.style.display = 'flex';
+
+  // 1. Loading
+  icon.className = 'fas fa-circle-notch fa-spin';
+  icon.style.color = 'var(--y)';
+  text.innerText = 'Memverifikasi Transaksi GoPay...';
+
+  // 2. Success
+  setTimeout(() => {
+    icon.className = 'fas fa-check-circle';
+    icon.style.color = '#27ae60';
+    text.innerHTML = 'Pembayaran Berhasil!<br><span style="font-size:0.8rem; color:var(--y)">Mengunduh E-book Otomatis...</span>';
+
+    // 3. Auto Download PDF
+    setTimeout(() => {
+      const a = document.createElement('a');
+      a.href = 'data:application/pdf;base64,JVBERi0xLjcKCjEgMCBvYmogICUgZW50cnkgcG9pbnQKPDwKICAvVHlwZSAvQ2F0YWxvZwogIC9QYWdlcyAyIDAgUgo+PgplbmRvYmoKCjIgMCBvYmoKPDwKICAvVHlwZSAvUGFnZXMKICAvTWVkaWFCb3ggWyAwIDAgMjAwIDIwMCBdCiAgL0NvdW50IDEKICAvS2lkcyBbIDMgMCBSIF0KPj4KZW5kb2JqCgozIDAgb2JqCjw8CiAgL1R5cGUgL1BhZ2UKICAvUGFyZW50IDIgMCBSCiAgL1Jlc291cmNlcyA8PAogICAgL0ZvbnQgPDwKICAgICAgL0YxIDQgMCBSCj4+Cj4+CiAgL0NvbnRlbnRzIDUgMCBSCj4+CmVuZG9iagoKNCAwIG9iago8PAogIC9UeXBlIC9Gb250CiAgL1N1YnR5cGUgL1R5cGUxCiAgL0Jhc2VGb250IC9UaW1lcy1Sb21hbgo+PgplbmRvYmoKCjUgMCBvYmoKPDwgL0xlbmd0aCA0NiA+PgpzdHJlYW0KQlQKL0YxIDE4IFRmCjAgMCBUZAooTEdYIElOU0lHSFQgRS1CT09LIFBSRU1JVU0pIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxMCAwMDAwMCBuIAowMDAwMDAwMDYwIDAwMDAwIG4gCjAwMDAwMDAxNDkgMDAwMDAgbiAKMDAwMDAwMDI1OCAwMDAwMCBuIAowMDAwMDAwMzU1IDAwMDAwIG4gCnRyYWlsZXIKPDwKICAvU2l6ZSA2CiAgL1Jvb3QgMSAwIFIKPj4Kc3RhcnR4cmVmCjQ1MgolJUVPRgo=';
+      a.download = 'MGX_INSIGHT_Ebook_Premium.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }, 800);
+
+    // 4. Auto Close
+    setTimeout(() => closePaymentModal(), 3500);
+  }, 2500);
+}
+
+/* ── DISKUSI / COMMENTS LOGIC ── */
+const defaultComments = [
+  { name: "Andi Wijaya", text: "Bang bahas dong tentang cara lepas dari kebiasaan menunda-nunda pekerjaan, akhir-akhir ini susah banget fokus.", date: "12 Mar 2024" },
+  { name: "Sarah N.", text: "Ebook Seni Mengelola Emosi bener-bener ngebantu aku buat lebih tenang ngadepin masalah kantor. Sukses terus MGX!", date: "10 Mar 2024" },
+  { name: "Rizky R.", text: "Request topik: Psikologi gelap dalam dunia marketing bang, penasaran banget!", date: "05 Mar 2024" }
+];
+
+let commentsData = JSON.parse(localStorage.getItem('mgx_comments')) || defaultComments;
+
+function renderComments() {
+  const commentList = document.getElementById('commentList');
+  if (!commentList) return;
+  let html = '';
+  commentsData.forEach(c => {
+    const initials = c.name.substring(0, 2).toUpperCase();
+    html += `
+      <div class="c-item">
+        <div class="c-av">${initials}</div>
+        <div class="c-det">
+          <h4>${c.name} <span>${c.date}</span></h4>
+          <p>${c.text}</p>
+        </div>
+      </div>
+    `;
+  });
+  commentList.innerHTML = html;
+}
+
+window.addEventListener('load', renderComments);
+
+document.getElementById('discussForm')?.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const nameInp = document.getElementById('cName').value;
+  const textInp = document.getElementById('cText').value;
+
+  const d = new Date();
+  const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Ags", "Sep", "Okt", "Nov", "Des"];
+  const dateStr = `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+
+  const newComment = { name: nameInp, text: textInp, date: dateStr };
+  commentsData.unshift(newComment); // Tambah ke paling atas
+  localStorage.setItem('mgx_comments', JSON.stringify(commentsData));
+
+  renderComments();
+  this.reset();
+
+  // Efek tombol sukses
+  const btn = this.querySelector('.bsnd');
+  const origHTML = btn.innerHTML;
+  btn.style.background = '#27ae60';
+  btn.innerHTML = '<span>Tersimpan!</span><i class="fas fa-check"></i>';
+  setTimeout(() => {
+    btn.style.background = '';
+    btn.innerHTML = origHTML;
+  }, 3000);
+});
+
+/* ── LOADER ── */
+const ldCirc=document.getElementById('ldCirc');
+const ldN=document.getElementById('ldN');
+const circumf=283;
+let p=0;
+const li=setInterval(()=>{
+  p=Math.min(p+Math.random()*10,100);
+  const d=circumf-(p/100)*circumf;
+  ldCirc.style.strokeDashoffset=d;
+  ldN.textContent=Math.floor(p)+'%';
+  if(p>=100){clearInterval(li);setTimeout(()=>document.getElementById('ld').classList.add('out'),400)}
+},80);
+
+/* ── CURSOR ── */
+const cu=document.getElementById('cu'),cu2=document.getElementById('cu2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cu.style.left=mx+'px';cu.style.top=my+'px';
+});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cu2.style.left=rx+'px';cu2.style.top=ry+'px';requestAnimationFrame(loop)})();
+// Updated dynamic elements cursor hover event handling
+document.body.addEventListener('mouseenter', e => {
+    if(e.target.matches('a, button, .vi, .tc, .pill, .ebc, .g-item, .c-item')) document.body.classList.add('hov');
+}, true);
+document.body.addEventListener('mouseleave', e => {
+    if(e.target.matches('a, button, .vi, .tc, .pill, .ebc, .g-item, .c-item')) document.body.classList.remove('hov');
+}, true);
+
+/* ── HERO CANVAS (particles + lines) ── */
+const hcv=document.getElementById('hcv');
+const hctx=hcv.getContext('2d');
+let W,H;
+function resize(){W=hcv.width=hcv.offsetWidth;H=hcv.height=hcv.offsetHeight}
+resize();window.addEventListener('resize',resize);
+
+// particles
+const pts=Array.from({length:160},()=>resetPt({}));
+function resetPt(p){
+  p.x=Math.random()*W;p.y=H+Math.random()*50;
+  p.vx=(Math.random()-.5)*.22;p.vy=-(Math.random()*.4+.06);
+  p.r=Math.random()*1.4+.25;p.a=Math.random()*.5+.08;
+  p.life=0;p.max=Math.random()*500+200;
+  p.gold=Math.random()>.78;return p;
+}
+// constellation lines
+const nodes=Array.from({length:55},()=>({
+  x:Math.random()*1400,y:Math.random()*900,
+  vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18
+}));
+
+function draw(){
+  hctx.clearRect(0,0,W,H);
+  // draw connecting lines
+  for(let i=0;i<nodes.length;i++){
+    nodes[i].x+=nodes[i].vx;nodes[i].y+=nodes[i].vy;
+    if(nodes[i].x<0||nodes[i].x>W)nodes[i].vx*=-1;
+    if(nodes[i].y<0||nodes[i].y>H)nodes[i].vy*=-1;
+    for(let j=i+1;j<nodes.length;j++){
+      const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<140){
+        hctx.globalAlpha=(1-dist/140)*.06;
+        hctx.strokeStyle='#F5C400';hctx.lineWidth=.5;
+        hctx.beginPath();hctx.moveTo(nodes[i].x,nodes[i].y);hctx.lineTo(nodes[j].x,nodes[j].y);hctx.stroke();
+      }
+    }
+  }
+  // particles
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.life++;
+    if(p.life>p.max||p.y<-10)resetPt(p);
+    const lr=p.life/p.max;
+    const al=p.a*(1-Math.abs(lr-.5)*2.4);
+    if(al<=0)return;
+    hctx.globalAlpha=Math.max(0,al);
+    hctx.fillStyle=p.gold?'#F5C400':'rgba(242,241,236,.85)';
+    hctx.beginPath();hctx.arc(p.x,p.y,p.r,0,Math.PI*2);hctx.fill();
+  });
+  hctx.globalAlpha=1;
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* orb parallax */
+document.addEventListener('mousemove',e=>{
+  const xr=(e.clientX/window.innerWidth-.5)*22,yr=(e.clientY/window.innerHeight-.5)*22;
+  document.querySelector('.o1').style.transform=`translate(${xr*.85}px,${yr*.85}px)`;
+  document.querySelector('.o2').style.transform=`translate(${-xr*.6}px,${-yr*.6}px)`;
+  document.querySelector('.o3').style.transform=`translate(${xr*.4}px,${yr*.4}px)`;
+});
+
+/* ── HEADER ── */
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>navEl.classList.toggle('on',scrollY>60));
+
+/* ── REVEAL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*100);obs.unobserve(e.target)}});
+},{threshold:.06,rootMargin:'0px 0px -50px 0px'});
+// Dynamic observer attach
+const observerCallback = () => {
+    document.querySelectorAll('.rv,.rl,.rr,.rs').forEach(el=>obs.observe(el));
+};
+window.addEventListener('load', observerCallback);
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+}));
+
+/* ── ACTIVE NAV ── */
+const secs=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  const y=scrollY+120;
+  secs.forEach(s=>{
+    const a=document.querySelector(`.nl a[href="#${s.id}"]`);
+    if(!a)return;
+    a.classList.toggle('act',y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight);
+  });
+});
+
+/* ── PARALLAX ABOUT IMAGE ── */
+window.addEventListener('scroll',()=>{
+  const el=document.querySelector('.about-left img');
+  if(!el)return;
+  const rect=document.querySelector('.about-left').getBoundingClientRect();
+  if(rect.top<window.innerHeight&&rect.bottom>0){
+    const prog=(window.innerHeight-rect.top)/(window.innerHeight+rect.height);
+    el.style.transform=`scale(1.07) translateY(${(prog-.5)*32}px)`;
+  }
+});
+
+/* ── 3D EBOOK TILT ── */
+document.querySelectorAll('.ebc').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    const cov=card.querySelector('.ebc-cover');
+    if(cov)cov.style.transform=`rotateY(${x*-24}deg) rotateX(${y*9}deg) translateY(-8px)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    const cov=card.querySelector('.ebc-cover');
+    if(cov)cov.style.transform='';
+  });
+});
+
+/* ── FORM ── */
+document.getElementById('cForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const btn=e.target.querySelector('.bsnd');
+  btn.style.background='#27ae60';
+  btn.innerHTML='<span>Terkirim!</span><i class="fas fa-check"></i>';
+  setTimeout(()=>{btn.style.background='';btn.innerHTML='<span>Kirim Pesan</span><i class="fas fa-paper-plane"></i>';e.target.reset()},3500);
+});
+</script>
+</body>
+</html>
